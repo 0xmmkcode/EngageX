@@ -1,0 +1,61 @@
+{
+  "name": "twitter-scraper",
+  "version": "1.0.0",
+  "description": "Advanced Twitter scraper using Puppeteer with stealth mode, proxy rotation, and retry logic",
+  "type": "module",
+  "main": "src/twitterScraper.js",
+  "scripts": {
+    "test": "node src/test.js",
+    "start": "node index.js",
+    "dev": "nodemon api-server.js",
+    "dev-old": "nodemon index.js",
+    "bot-only": "node bot-process.js",
+    "example": "node example.js",
+    "login": "node src/manualLogin.js",
+    "diagnostic": "node src/diagnostic.js",
+    "browser-test": "node src/browserTest.js",
+    "browser-examples": "node src/browserExamples.js",
+    "configs": "node -e \"import('./src/browserExamples.js').then(m => m.showAvailableConfigurations())\"",
+    "performance": "node test-performance.js",
+    "simple": "node test-simple.js",
+    "create-admin": "node scripts/create-admin.js",
+    "init-auth": "node scripts/create-admin.js",
+    "manage-admins": "node scripts/manage-admins.js"
+  },
+  "keywords": [
+    "twitter",
+    "scraper",
+    "puppeteer",
+    "automation",
+    "web-scraping"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "chalk": "^5.5.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "discord.js": "^14.14.1",
+    "dotenv": "^16.3.1",
+    "express": "^4.21.2",
+    "ioredis": "^5.7.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.0.3",
+    "puppeteer": "^21.0.0",
+    "puppeteer-extra": "^3.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2",
+    "redis": "^5.8.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/twitter-scraper.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/twitter-scraper/issues"
+  },
+  "homepage": "https://github.com/yourusername/twitter-scraper#readme"
+}

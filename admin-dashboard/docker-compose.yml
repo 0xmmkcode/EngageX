@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  admin-dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "3000:3000"
+    volumes:
+      # Mount the entire project directory for hot reloading
+      - .:/app
+      # Exclude node_modules to avoid conflicts
+      - /app/node_modules
+      # Mount Docker socket for Docker commands
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - NODE_ENV=development
+      - MONGO_URI=mongodb://admin:password@engagement-bot-mongo-1:27017/engagement-bot
+      - REDIS_HOST=engagement-bot-redis-1
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=redis_password
+      - BOT_API_URL=http://engagement-bot-bot-1:3001
+    networks:
+      - engagement-bot_default
+    restart: unless-stopped
+
+networks:
+  engagement-bot_default:
+    external: true 
