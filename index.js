@@ -39,6 +39,18 @@ app.use(cookieParser());
 // Authentication routes (public)
 app.use('/api/auth', authApi);
 
+// Public status endpoint for monitoring
+app.get('/api/status', async (req, res) => {
+  try {
+    const botStats = await import('./utils/botStats.js');
+    const status = await botStats.default.getBotStatus(client);
+    res.json(status);
+  } catch (error) {
+    Logger.error('[INDEX] Error getting public bot status:', error);
+    res.status(500).json({ error: 'Failed to get bot status' });
+  }
+});
+
 // Protected bot stats routes
 app.use('/api/bot-stats', AuthService.authenticate, AuthService.requirePermission('dashboard'), botStatsApi);
 

@@ -20,7 +20,12 @@
     "simple": "node test-simple.js",
     "create-admin": "node scripts/create-admin.js",
     "init-auth": "node scripts/create-admin.js",
-    "manage-admins": "node scripts/manage-admins.js"
+    "manage-admins": "node scripts/manage-admins.js",
+    "setup": "./scripts/dev-setup.sh",
+    "quick-start": "./scripts/quick-start.sh",
+    "reset": "./scripts/reset-dev.sh",
+    "init-settings": "node scripts/initializeSettings.js",
+    "verify-settings": "node scripts/verifySettings.js"
   },
   "keywords": [
     "twitter",

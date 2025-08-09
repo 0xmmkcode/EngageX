@@ -3,7 +3,7 @@ import Settings from '../models/settings.js';
 import Logger from '../utils/logger.js';
 
 // MongoDB connection
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://mouad:mouad@mongo:27017/engagement_bot?authSource=admin';
+const MONGODB_URI = process.env.MONGO_URI || process.env.MONGODB_URI || 'mongodb://mouad:mouad@localhost:27019/engagement_bot?authSource=admin';
 
 /**
  * Update existing settings to remove retweets and ensure current configuration

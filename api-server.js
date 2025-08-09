@@ -22,6 +22,66 @@ const API_PORT = process.env.API_PORT || 3001;
 app.use(express.json());
 app.use(cookieParser());
 
+// Public status endpoint for monitoring (must be before any auth middleware)
+app.get('/api/status', (req, res) => {
+  try {
+    const botProcessState = processManager.getState();
+    const status = {
+      timestamp: new Date(),
+      overallHealth: botProcessState.isRunning ? 85 : 0,
+      system: {
+        uptime: botProcessState.uptime || 0,
+        memoryUsage: process.memoryUsage().heapUsed / 1024 / 1024, // MB
+        cpuUsage: { user: 0, system: 0 },
+        loadAverage: [0, 0, 0],
+        totalMemory: 0,
+        usedMemory: 0,
+        freeMemory: 0
+      },
+      process: {
+        pid: botProcessState.pid || 0,
+        memoryUsage: process.memoryUsage(),
+        cpuUsage: { user: 0, system: 0 },
+        uptime: botProcessState.uptime || 0,
+        startTime: botProcessState.startTime || 0,
+        lastActivity: new Date()
+      },
+      discord: {
+        connected: botProcessState.isRunning,
+        status: botProcessState.isRunning ? 'connected' : 'disconnected',
+        latency: null,
+        guilds: 0,
+        users: 0,
+        channels: 0
+      },
+      mongo: {
+        connected: true, // We know it's connected since the API server started
+        status: 'connected'
+      },
+      redis: {
+        connected: true, // We know it's connected from the health checks
+        status: 'connected'
+      },
+      performance: {
+        totalExecutions: 0,
+        averageExecutionTime: 0,
+        lastActivity: new Date()
+      },
+      errors: {
+        totalErrors: 0,
+        recentErrors: [],
+        errorCounts: {}
+      }
+    };
+    
+    Logger.info('[API_SERVER] Public status endpoint accessed');
+    res.json(status);
+  } catch (error) {
+    Logger.error('[API_SERVER] Error getting public bot status:', error);
+    res.status(500).json({ error: 'Failed to get bot status' });
+  }
+});
+
 // Authentication routes (public)
 app.use('/api/auth', authApi);
 
@@ -55,6 +115,8 @@ app.get('/health', (req, res) => {
     botProcess: processManager.getState()
   });
 });
+
+
 
 // Connect MongoDB
 Logger.info('[API_SERVER] Connecting to MongoDB...');

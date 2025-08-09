@@ -33,8 +33,8 @@ export async function GET(request: NextRequest) {
       headers['Cookie'] = cookieHeader
     }
 
-    // Fetch comprehensive bot status from the bot's API with cache busting
-    const response = await fetch(`${BOT_API_URL}/api/bot-stats/status?t=${Date.now()}`, {
+    // Fetch comprehensive bot status from the bot's public API with cache busting
+    const response = await fetch(`${BOT_API_URL}/api/status?t=${Date.now()}`, {
       method: 'GET',
       headers,
       // Add timeout to prevent hanging
